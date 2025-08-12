@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor1 Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(45deg, #1a3c34, #2e7d32);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: #d4af37;
+            font-size: 32px;
+            font-weight: 600;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #2e7d32, #4caf50);
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: linear-gradient(45deg, #1b5e20, #388e3c);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .farmer-grid {
+            max-width: 1200px;
+            width: 90%;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .farmer-item {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #2e7d32;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .farmer-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .farmer-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .farmer-item p {
+            color: #1b5e20;
+            font-size: 16px;
+            margin: 5px 0;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-content h3 {
+            color: #d4af37;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .modal-content p {
+            color: #1b5e20;
+            font-size: 16px;
+            margin: 10px 0;
+        }
+
+        .modal-content .close {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 20px;
+            cursor: pointer;
+            color: #1b5e20;
+            background: none;
+            border: none;
+        }
+
+        .modal-content video {
+            width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .nav-btn {
+                font-size: 14px;
+                padding: 8px 15px;
+            }
+
+            .farmer-item img {
+                height: 120px;
+            }
+
+            .farmer-item p {
+                font-size: 14px;
+            }
+
+            .modal-content h3 {
+                font-size: 20px;
+            }
+
+            .modal-content p {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Vendor1 Dashboard</h1>
+        <button class="nav-btn" onclick="window.location.href='dashboard.html'">Back to Dashboard</button>
+    </div>
+    <div class="farmer-grid" id="farmerGrid"></div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <button class="close" onclick="closeModal()">×</button>
+            <h3 id="modalName"></h3>
+            <video id="modalVideo" controls></video>
+            <p><strong>Potential Yield:</strong> <span id="modalYield"></span> tons</p>
+            <p><strong>Phone:</strong> <span id="modalPhone"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Check if user is signed in
+        document.addEventListener('DOMContentLoaded', () => {
+            const isSignedIn = localStorage.getItem('isSignedIn') === 'true';
+            if (!isSignedIn) {
+                alert('Please sign in to access this page.');
+                window.location.href = 'login.html';
+            } else {
+                loadFarmers();
+            }
+        });
+
+        function loadFarmers() {
+            const farmers = JSON.parse(localStorage.getItem('farmers') || '[]');
+            const farmerGrid = document.getElementById('farmerGrid');
+            const modal = document.getElementById('modal');
+            const modalName = document.getElementById('modalName');
+            const modalVideo = document.getElementById('modalVideo');
+            const modalYield = document.getElementById('modalYield');
+            const modalPhone = document.getElementById('modalPhone');
+
+            farmers.forEach((farmer, index) => {
+                const item = document.createElement('div');
+                item.className = 'farmer-item';
+                item.innerHTML = `
+                    <img src="https://cdn.pixabay.com/photo/2017/05/24/21/33/farmer-2341730_1280.jpg" alt="Farm Photo">
+                    <p><strong>District:</strong> ${farmer.district}</p>
+                `;
+                item.addEventListener('click', () => {
+                    modalName.textContent = farmer.name;
+                    modalVideo.src = ''; // Placeholder; replace with actual video URL or file path
+                    modalYield.textContent = farmer.yield;
+                    modalPhone.textContent = farmer.phone;
+                    modal.style.display = 'flex';
+                });
+                farmerGrid.appendChild(item);
+            });
+
+            function closeModal() {
+                modal.style.display = 'none';
+                modalVideo.src = '';
+            }
+
+            window.addEventListener('click', (event) => {
+                if (event.target === modal) closeModal();
+            });
+        }
+    </script>
+</body>
+</html>

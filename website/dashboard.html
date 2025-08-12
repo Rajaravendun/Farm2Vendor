@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm2Vendor Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(45deg, #1a3c34, #2e7d32);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon {
+            width: 30px;
+            height: 30px;
+            background: url('https://cdn.pixabay.com/photo/2017/11/10/15/04/wheat-2935984_1280.png') no-repeat center;
+            background-size: contain;
+            filter: brightness(0) invert(1);
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            background: linear-gradient(to right, #2e7d32, #4caf50);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .nav-btn, .sign-in-btn {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #2e7d32, #4caf50);
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover, .sign-in-btn:hover {
+            background: linear-gradient(45deg, #1b5e20, #388e3c);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .top-section {
+            margin-top: 80px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .welcome-message {
+            color: #d4af37;
+            font-family: 'Pacifico', cursive;
+            font-size: 48px;
+            font-weight: 600;
+            margin: 0 0 20px;
+            text-align: center;
+        }
+
+        .marquee-container {
+            width: 100%;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 15px 0;
+        }
+
+        .marquee {
+            display: flex;
+            animation: slide 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: flex;
+            align-items: center;
+            margin-right: 30px;
+            transition: transform 0.3s ease;
+        }
+
+        .marquee-content img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .marquee-content span {
+            font-size: 18px;
+            color: #1b5e20;
+            font-weight: 500;
+        }
+
+        @keyframes slide {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee:hover {
+            animation-play-state: paused;
+        }
+
+        .marquee-content:hover {
+            transform: scale(1.05);
+        }
+
+        .content-area {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            max-width: 1200px;
+            width: 90%;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .content-box {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #2e7d32;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .content-box img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .content-box button {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #2e7d32, #4caf50);
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .content-box button:hover {
+            background: linear-gradient(45deg, #1b5e20, #388e3c);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .welcome-message {
+                font-size: 36px;
+                margin: 0 0 20px;
+            }
+
+            .sign-in-btn {
+                font-size: 14px;
+                padding: 8px 16px;
+            }
+
+            .marquee-content img {
+                width: 40px;
+                height: 40px;
+            }
+
+            .marquee-content span {
+                font-size: 16px;
+            }
+
+            .header {
+                padding: 15px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .logo h1 {
+                font-size: 20px;
+            }
+            .logo-icon {
+                width: 25px;
+                height: 25px;
+            }
+            .nav-btn, .sign-in-btn {
+                padding: 8px 15px;
+                font-size: 14px;
+            }
+
+            .content-box {
+                min-width: 250px;
+                max-width: 350px;
+            }
+
+            .content-box img {
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon"></div>
+            <h1>FarmVendor</h1>
+        </div>
+        <div class="nav-buttons">
+            <button class="nav-btn">Home</button>
+            <button class="nav-btn">How It Works</button>
+            <button class="nav-btn">About Us</button>
+            <button class="sign-in-btn" onclick="window.location.href='login.html'">Sign In</button>
+        </div>
+    </div>
+
+    <div class="top-section">
+        <h1 class="welcome-message">Welcome to Farm2Vendor!</h1>
+        <div class="marquee-container">
+            <div class="marquee">
+                <div class="marquee-content">
+                    <img src="https://cdn.pixabay.com/photo/2017/09/26/13/21/apples-2788599_640.jpg" alt="Farm">
+                    <span>Fresh Organic Produce</span>
+                </div>
+                <div class="marquee-content">
+                    <img src="https://media.istockphoto.com/id/1644577823/photo/swiss-chard-crop-in-the-vegetable-garden.jpg?s=612x612&w=0&k=20&c=o8OHXi8GpFQCTSAqwZW4WniP4yCfNoML0bt4df0KuZE=" alt="Vegetables">
+                    <span>Sustainable Farming</span>
+                </div>
+                <div class="marquee-content">
+                    <img src="https://static.vecteezy.com/system/resources/previews/005/536/317/non_2x/freshly-dug-carrots-with-tops-on-the-background-of-a-vegetable-garden-on-a-sunny-day-outdoors-large-unwashed-carrots-in-the-field-close-up-harvesting-a-new-crop-of-vegetables-in-the-countryside-photo.jpg" alt="Fruits">
+                    <span>Locally Grown Fruits</span>
+                </div>
+                <div class="marquee-content">
+                    <img src="https://i2.wp.com/entomologytoday.org/wp-content/uploads/2019/09/millet-field.jpg?fit=1000%2C667" alt="Fields">
+                    <span>Eco-Friendly Practices</span>
+                </div>
+                <!-- Duplicate content for seamless looping -->
+                <div class="marquee-content">
+                    <img src="https://cdn.pixabay.com/photo/2017/09/26/13/21/apples-2788599_640.jpg" alt="Farm">
+                    <span>Fresh Organic Produce</span>
+                </div>
+                <div class="marquee-content">
+                    <img src="https://media.istockphoto.com/id/1644577823/photo/swiss-chard-crop-in-the-vegetable-garden.jpg?s=612x612&w=0&k=20&c=o8OHXi8GpFQCTSAqwZW4WniP4yCfNoML0bt4df0KuZE=" alt="Vegetables">
+                    <span>Sustainable Farming</span>
+                </div>
+                <div class="marquee-content">
+                    <img src="https://static.vecteezy.com/system/resources/previews/005/536/317/non_2x/freshly-dug-carrots-with-tops-on-the-background-of-a-vegetable-garden-on-a-sunny-day-outdoors-large-unwashed-carrots-in-the-field-close-up-harvesting-a-new-crop-of-vegetables-in-the-countryside-photo.jpg" alt="Fruits">
+                    <span>Locally Grown Fruits</span>
+                </div>
+                <div class="marquee-content">
+                    <img src="https://i2.wp.com/entomologytoday.org/wp-content/uploads/2019/09/millet-field.jpg?fit=1000%2C667" alt="Fields">
+                    <span>Eco-Friendly Practices</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-area">
+        <div class="content-box">
+            <img src="https://media.istockphoto.com/id/1270570904/photo/harvesting-machine-approaching-wheat.jpg?s=612x612&w=0&k=20&c=jwDSrUojVqrpsjiSpIaHStrJWUnLHlXKlJlXXu2dhGE=" alt="Farmer">
+            <button onclick="checkLogin('register.html')">FARMER</button>
+        </div>
+        <div class="content-box">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSKR2e86P7LBdD5TLMzxwNDm4GxI25bcs2uag&s" alt="Vendor">
+            <button onclick="checkLogin('vendor1.html')">VENDOR</button>
+        </div>
+    </div>
+
+    <script>
+        function checkLogin(page) {
+            const isSignedIn = localStorage.getItem('isSignedIn') === 'true';
+            if (isSignedIn) {
+                window.location.href = page;
+            } else {
+                alert('Please sign in to access this page.');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

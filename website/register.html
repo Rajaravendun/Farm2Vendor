@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer Registration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(45deg, #1a3c34, #2e7d32);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .registration-form {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #1b5e20;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #2e7d32;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        .form-group input[type="file"] {
+            padding: 5px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: linear-gradient(45deg, #2e7d32, #4caf50);
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        button:hover {
+            background: linear-gradient(45deg, #1b5e20, #388e3c);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .registration-form {
+                padding: 15px;
+            }
+
+            button {
+                font-size: 14px;
+                padding: 8px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="registration-form">
+        <h2>Farmer Registration</h2>
+        <form id="farmerForm" onsubmit="submitForm(event)">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required>
+            </div>
+            <div class="form-group">
+                <label for="video">Video of Farm:</label>
+                <input type="file" id="video" name="video" accept="video/*" required>
+            </div>
+            <div class="form-group">
+                <label for="image">Image of Farm:</label>
+                <input type="file" id="image" name="image" accept="image/*" required>
+            </div>
+            <div class="form-group">
+                <label for="yield">Potential Yield (tons):</label>
+                <input type="number" id="yield" name="yield" step="0.1" required>
+            </div>
+            <div class="form-group">
+                <label for="area">Area :</label>
+                <input type="text" id="area" name="area" step="0.1" required>
+            </div>
+            <div class="form-group">
+                <label for="district">District:</label>
+                <input type="text" id="district" name="district" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Phone Number:</label>
+                <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" placeholder="1234567890" required>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        // Check if user is signed in
+        document.addEventListener('DOMContentLoaded', () => {
+            const isSignedIn = localStorage.getItem('isSignedIn') === 'true';
+            if (!isSignedIn) {
+                alert('Please sign in to access this page.');
+                window.location.href = '../login.html';
+            }
+        });
+
+        function submitForm(event) {
+            event.preventDefault();
+            const formData = new FormData(document.getElementById('farmerForm'));
+            const farmerData = {
+                name: formData.get('name'),
+                video: formData.get('video').name,
+                image: formData.get('image').name,
+                yield: formData.get('yield'),
+                area: formData.get('area'),
+                district: formData.get('district'),
+                phone: formData.get('phone')
+            };
+            let farmers = JSON.parse(localStorage.getItem('farmers') || '[]');
+            farmers.push(farmerData);
+            localStorage.setItem('farmers', JSON.stringify(farmers));
+            alert('Registration successful! Data saved.');
+            window.location.href = '../dashboard.html';
+        }
+    </script>
+</body>
+</html>
